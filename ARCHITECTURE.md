@@ -35,7 +35,7 @@
 │        ▼                 ▼                  ▼                        │
 │  ┌────────────┐  Deterministic    ┌─────────────────┐               │
 │  │ISRIC       │  Agronomic Rules  │  Google Gemini  │               │
-│  │SoilGrids   │  (11 crops, MP)   │  2.0 Flash      │               │
+│  │SoilGrids   │  (11 crops, MP)   │  3.5 Flash-Lite    │               │
 │  │REST API    │                   │  (Server-side)  │               │
 │  └────────────┘                   └─────────────────┘               │
 └─────────────────────────────────────────────────────────────────────┘

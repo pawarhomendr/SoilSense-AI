@@ -1,8 +1,11 @@
 # SoilSense AI — API Documentation
 
 ## Base URL
-- Development: `http://localhost:5173/api` (proxied via Vite)
-- Production: `https://your-app.vercel.app/api`
+- **Local (Vercel dev):** `http://localhost:3000/api` (via `npx vercel dev`)
+- **Local (Vite only):** Not available — Vite dev server does not run serverless functions
+- **Production:** `https://your-app.vercel.app/api`
+
+> **Important:** The Vite dev server (`npm run dev`) does NOT proxy or execute Vercel serverless API functions. For local API development, you must use `npx vercel dev` (requires Vercel CLI and `vercel link`).
 
 ## Authentication
 No client-side authentication. API keys are server-side only.
