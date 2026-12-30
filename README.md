@@ -31,7 +31,7 @@ An AI-powered agricultural advisory platform for small-scale Indian farmers, ini
 | Frontend | React 18, Vite 5, TypeScript 5, Tailwind CSS 3 |
 | UI Components | Custom components (shadcn/ui-inspired), Lucide React icons |
 | Charts | Recharts |
-| AI | Google Gemini 2.0 Flash (server-side via `@google/genai`) |
+| AI | Google Gemini 3.5 Flash-Lite (server-side via `@google/genai`) |
 | Backend | Vercel Serverless Functions (Edge runtime) |
 | Data | ISRIC SoilGrids REST API, OpenStreetMap embed |
 | Deployment | Vercel |
