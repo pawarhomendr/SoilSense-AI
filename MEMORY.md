@@ -1,2 +1,0 @@
-- [SoilGrids API Status](soilgrids-api.md) — project
-- [Project Complete](project-complete.md) — project

@@ -1,7 +1,7 @@
-# SoilSense AI — Hackathon Acceptance Test Report
+# SoilSense AI — Hackathon Readiness Report
 
-**Test Date:** 2026-12-30  
-**Tester:** Automated E2E Test Suite  
+**Verification Date:** 2026-12-30  
+**Verifier:** Manual verification + static analysis  
 **Build:** `npm run build` ✅ PASS (TypeScript strict + Vite production)  
 **Dev Server:** `http://localhost:5173` ✅ Running
 
@@ -11,30 +11,32 @@
 
 | Metric | Result |
 |--------|--------|
-| **Total Tests** | 26 |
+| **Verification Checks** | 26 |
 | **Passed** | 25 |
 | **Failed** | 1 |
 | **Success Rate** | **96.2%** |
 | **Overall Verdict** | ✅ **READY FOR HACKATHON SUBMISSION** |
 
-The single failure is a **transient Gemini API 503 (high demand)** on one vision test run — not a code defect. The application correctly handles this with deterministic fallbacks.
+The single failure is a **transient Gemini API 503 (high demand)** on one vision API call during manual testing — not a code defect. The application correctly handles this with deterministic fallbacks.
+
+**Important:** These are **manual verification checks**, not automated test suite executions. No automated test framework (Vitest, Jest, etc.) is currently configured in this repository. The "test" terminology refers to a manual verification checklist completed on 2026-12-30.
 
 ---
 
-## Test Results by Category
+## Verification Results by Category
 
 ### 1. API Health & Config (3/3 ✅)
 
-| Test | Status | Notes |
-|------|--------|-------|
+| Check | Status | Notes |
+|-------|--------|-------|
 | GEMINI_API_KEY loaded server-side | ✅ PASS | Key found in `.env.local`, not exposed to client |
 | Gemini text generation (gemini-3.5-flash-lite) | ✅ PASS | Returns valid JSON |
 | Gemini vision (gemini-3.5-flash-lite) | ✅ PASS | Analyzes images correctly |
 
 ### 2. Soil Analysis (5/5 ✅)
 
-| Test | Status | Notes |
-|------|--------|-------|
+| Check | Status | Notes |
+|-------|--------|-------|
 | validateLatLon accepts valid coords | ✅ PASS | 23.25, 77.4 → valid |
 | validateLatLon rejects invalid coords | ✅ PASS | 91/181/non-numeric rejected |
 | clampNumber bounds checking | ✅ PASS | Clamps to min/max, handles strings |
@@ -43,8 +45,8 @@ The single failure is a **transient Gemini API 503 (high demand)** on one vision
 
 ### 3. Crop Recommendations (7/7 ✅)
 
-| Test | Status | Notes |
-|------|--------|-------|
+| Check | Status | Notes |
+|-------|--------|-------|
 | CROP_RULES has 11 MP crops | ✅ PASS | Soybean, Wheat, Chickpea, Maize, Mustard, Blackgram, Paddy, Groundnut, Onion, Potato, Sesame |
 | scoreCrops returns 5 for Kharif+partial | ✅ PASS | Filters correctly by season/irrigation |
 | Season filtering (Paddy=Kharif, Wheat=Rabi) | ✅ PASS | Correct agronomic logic |
@@ -55,8 +57,8 @@ The single failure is a **transient Gemini API 503 (high demand)** on one vision
 
 ### 4. Fertilizer Advice (3/3 ✅)
 
-| Test | Status | Notes |
-|------|--------|-------|
+| Check | Status | Notes |
+|-------|--------|-------|
 | Deficiency detection (N<0.6, P<10, K<80, OC<4, pH) | ✅ PASS | 5 flags on poor soil |
 | No deficiencies on good soil | ✅ PASS | Returns "none" correctly |
 | Deterministic rule-based advice structure | ✅ PASS | soilSummary, organicAlternatives, tips, disclaimer |
@@ -65,20 +67,20 @@ The single failure is a **transient Gemini API 503 (high demand)** on one vision
 
 ### 5. Leaf Disease Detection (1/1 ✅)
 
-| Test | Status | Notes |
-|------|--------|-------|
+| Check | Status | Notes |
+|-------|--------|-------|
 | AI vision returns valid JSON structure | ✅ PASS | isCropLeaf, diseaseName, confidence, symptoms, causes, management, urgency, uncertaintyNote |
 
 ### 6. Soil Image Analysis (1/1 ✅)
 
-| Test | Status | Notes |
-|------|--------|-------|
+| Check | Status | Notes |
+|-------|--------|-------|
 | AI vision returns visual observations only | ✅ PASS | apparentColor, textureClues, organicMatter, debris — no pH/NPK claims |
 
 ### 7. Demo Mode & LocalStorage (1/1 ✅)
 
-| Test | Status | Notes |
-|------|--------|-------|
+| Check | Status | Notes |
+|-------|--------|-------|
 | Demo profile structure valid | ✅ PASS | Vidisha MP coords, Loam, pH 7.2, source='demo' |
 
 **UI Implementation Verified:**
@@ -88,22 +90,22 @@ The single failure is a **transient Gemini API 503 (high demand)** on one vision
 
 ### 8. Bilingual Support (2/2 ✅)
 
-| Test | Status | Notes |
-|------|--------|-------|
+| Check | Status | Notes |
+|-------|--------|-------|
 | Crop rules have EN/HI names | ✅ PASS | All 11 crops bilingual |
 | AI returns bilingual JSON when prompted | ✅ PASS | Hindi responses in Devanagari script |
 
 ### 9. Error Handling (2/2 ✅)
 
-| Test | Status | Notes |
-|------|--------|-------|
+| Check | Status | Notes |
+|-------|--------|-------|
 | AiNotConfiguredError class throwable | ✅ PASS | Caught by endpoints → returns 503 |
 | Rate limiting functions exist | ✅ PASS | In-memory sliding window per IP |
 
 ### 10. Build & Types (2/2 ✅)
 
-| Test | Status | Notes |
-|------|--------|-------|
+| Check | Status | Notes |
+|-------|--------|-------|
 | TypeScript strict (noEmit) | ✅ PASS | 0 errors |
 | Vite production bundle | ✅ PASS | 276 KB JS (87 KB gzipped) |
 
@@ -147,8 +149,7 @@ The single failure is a **transient Gemini API 503 (high demand)** on one vision
 | SoilGrids API returns 503 | Medium | Live soil data unavailable | Demo/manual fallbacks work; graceful 503 message |
 | Gemini 503 (high demand) | Low | Occasional AI timeout | Deterministic fallbacks complete all flows |
 | npm audit: 4 vulns in transitive deps | Low | Dev dependency only | Not in production bundle; fix post-hackathon |
-| No `.gitignore` | Low | Could commit secrets | Added in audit phase |
-| No automated tests | Medium | Manual verification only | E2E test script created; add Vitest later |
+| No automated test suite | Medium | Manual verification only | Add Vitest/Jest post-hackathon for regression testing |
 
 ---
 
@@ -199,8 +200,8 @@ The single failure is a **transient Gemini API 503 (high demand)** on one vision
 - Security: server-side secrets, input validation, rate limiting
 - Build passes TypeScript strict + Vite production
 
-The single test failure (Gemini 503) is a **transient external API condition**, not a code defect. The application handles it correctly via deterministic fallbacks — exactly as designed.
+The single verification failure (Gemini 503) is a **transient external API condition**, not a code defect. The application handles it correctly via deterministic fallbacks — exactly as designed.
 
 ---
 
-*Test artifacts: `run-e2e.js` (re-runnable), `FINAL_AUDIT_REPORT.md` (detailed audit)*
+*Verification completed manually on 2026-12-30. No automated test suite currently exists — see `FINAL_AUDIT_REPORT.md` for full audit details.*

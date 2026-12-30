@@ -90,11 +90,12 @@ npx vercel dev
 | Variable | Scope | Required | Description |
 |----------|-------|----------|-------------|
 | `GEMINI_API_KEY` | Server (Vercel) | Yes | Google AI Studio API key for Gemini 3.5 Flash-Lite |
-| `VITE_APP_URL` | Client (Vite) | No | Frontend URL for CORS/origin |
 
 **Important:** `GEMINI_API_KEY` is a **server-side secret**. Never prefix with `VITE_` — it must not appear in the client bundle. Configure it in:
 - **Production:** Vercel Dashboard → Project Settings → Environment Variables
 - **Local:** `vercel env pull .env.local` (after `vercel link`)
+
+> **Note:** The Vite dev server (`npm run dev`) does not execute Vercel serverless functions. It runs the frontend only with a proxy to `http://localhost:3000` for `/api/*` requests (configured in `vite.config.ts`). For the proxy to work, `npx vercel dev` must be running separately on port 3000.
 
 ### Production Build
 ```bash
