@@ -31,7 +31,7 @@ An AI-powered agricultural advisory platform for small-scale Indian farmers, ini
 | Frontend | React 18, Vite 5, TypeScript 5, Tailwind CSS 3 |
 | UI Components | Custom components (shadcn/ui-inspired), Lucide React icons |
 | Charts | Recharts |
-| AI | Google Gemini 2.0 Flash (server-side via `@google/genai`) |
+| AI | Google Gemini 3.5 Flash-Lite (server-side via `@google/genai`) |
 | Backend | Vercel Serverless Functions (Edge runtime) |
 | Data | ISRIC SoilGrids REST API, OpenStreetMap embed |
 | Deployment | Vercel |
@@ -181,3 +181,13 @@ The `vercel.json` configures:
 - **OpenStreetMap** — Interactive location maps — © OpenStreetMap contributors
 - **Google Gemini** — AI text generation and vision analysis
 - **Agronomic guidelines** — ICAR/SAU extension recommendations for Madhya Pradesh
+
+## 📝 License
+
+MIT License — See LICENSE file for details.
+
+---
+
+Built with ❤️ for hackathon submission (deadline: 3 January 2027).
+
+**Co-Authored-By: Claude Code <noreply@anthropic.com>**

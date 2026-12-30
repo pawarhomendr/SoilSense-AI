@@ -235,7 +235,7 @@ function getClient(): GoogleGenAI {
 - Client calls relative `/api/*` endpoints only
 
 ### Model Configuration — ✅ Appropriate
-- **Model:** `gemini-2.0-flash` (cost-effective, fast, supports JSON mode + vision)
+- **Model:** `gemini-3.5-flash-lite` (cost-effective, fast, supports JSON mode + vision)
 - **Text generation:** temperature 0.3-0.4, maxOutputTokens 600-2048
 - **Vision analysis:** temperature 0.2, maxOutputTokens 1000-1500
 - **JSON mode:** `responseMimeType: 'application/json'` enforced
